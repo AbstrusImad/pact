@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-abyss: #050816;
+  --bg-deep: #070b1a;
+  --bg-mid: #0a1024;
+  --bg-surface: #0f1832;
+
+  --text-primary: #e8ecf4;
+  --text-secondary: #8b95a8;
+  --text-tertiary: #7a849a;
+
+  --bio-teal: #00d4aa;
+  --bio-violet: #7c5cfc;
+  --bio-cyan: #00e5ff;
+  --bio-rose: #ff6eb4;
+  --bio-amber: #ffb547;
+
+  --glass-bg: rgba(15, 24, 50, 0.55);
+  --glass-border: rgba(0, 212, 170, 0.12);
+  --glass-glow: rgba(0, 212, 170, 0.06);
+
+  --radius-glass: 20px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+
+  --shadow-glass: 0 8px 32px rgba(0, 0, 0, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --shadow-glow: 0 0 30px rgba(0, 212, 170, 0.15);
+
+  --status-open: #00d4aa;
+  --status-progress: #00e5ff;
+  --status-review: #ffb547;
+  --status-settled: #7c5cfc;
+  --status-disputed: #ff6eb4;
+  --status-expired: #5a6478;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-abyss);
+  color: var(--text-primary);
+  font-family: var(--font-outfit), system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-abyss);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 170, 0.2);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 170, 0.4);
+}
+
+/* Selection */
+::selection {
+  background: rgba(0, 212, 170, 0.25);
+  color: #fff;
+}
+
+/* Focus ring */
+*:focus-visible {
+  outline: 2px solid var(--bio-teal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Glass panel utility */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(1.2);
+  -webkit-backdrop-filter: blur(20px) saturate(1.2);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-glass);
+  box-shadow: var(--shadow-glass);
+}
+
+.glass-panel-hover:hover {
+  border-color: rgba(0, 212, 170, 0.25);
+  box-shadow: var(--shadow-glass), var(--shadow-glow);
+}
+
+/* Status chip colors */
+.status-open { color: var(--status-open); border-color: rgba(0, 212, 170, 0.3); }
+.status-progress { color: var(--status-progress); border-color: rgba(0, 229, 255, 0.3); }
+.status-review { color: var(--status-review); border-color: rgba(255, 181, 71, 0.3); }
+.status-settled { color: var(--status-settled); border-color: rgba(124, 92, 252, 0.3); }
+.status-disputed { color: var(--status-disputed); border-color: rgba(255, 110, 180, 0.3); }
+.status-expired { color: var(--status-expired); border-color: rgba(90, 100, 120, 0.3); }
+
+/* Tabular numerals */
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Address/hash mono */
+.mono {
+  font-family: var(--font-geist), monospace;
+}
+
+/* Gradient text utility - reserved for hero headline only */
+.gradient-text {
+  color: var(--bio-teal);
+  text-shadow: 0 0 40px rgba(0, 212, 170, 0.3), 0 0 80px rgba(124, 92, 252, 0.15);
+}
+
+/* Mesh gradient background */
+.mesh-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.mesh-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(120px);
+  opacity: 0.3;
+  animation: mesh-drift 20s ease-in-out infinite;
+}
+
+.mesh-blob-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, var(--bio-teal), transparent 70%);
+  top: -200px;
+  left: -100px;
+  animation-delay: 0s;
+}
+
+.mesh-blob-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, var(--bio-violet), transparent 70%);
+  top: 40%;
+  right: -150px;
+  animation-delay: -7s;
+}
+
+.mesh-blob-3 {
+  width: 450px;
+  height: 450px;
+  background: radial-gradient(circle, var(--bio-cyan), transparent 70%);
+  bottom: -100px;
+  left: 30%;
+  animation-delay: -14s;
+}
+
+@keyframes mesh-drift {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33% { transform: translate(30px, -20px) scale(1.05); }
+  66% { transform: translate(-20px, 15px) scale(0.95); }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
